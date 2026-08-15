@@ -78,15 +78,49 @@ Download the latest `DeepSeek-Harness-<version>.dmg` from [Releases](https://git
 - macOS 13 or later (Apple Silicon or Intel)
 - Node.js is **optional**: an existing Node.js ≥ 22 (nvm, Homebrew, Volta, …) is used automatically; if none is found, the app installs one for you with one click.
 
-### Gatekeeper note
+### ⚠️ First launch: "Apple cannot verify..." (Gatekeeper)
 
-Releases are **ad-hoc signed and not notarized** (no Apple Developer ID), so macOS may say *"Apple cannot verify DeepSeek Harness is free of malware"* on first launch. This is expected for any unnotarized app — the app is safe, you just need to allow it once:
+Releases are **ad-hoc signed and not notarized** (no Apple Developer ID), so the first time you open the app, macOS may show:
 
-1. **Right-click** the app in Finder → **Open** → click **Open** (fastest, only needed once), or
-2. **System Settings → Privacy & Security → Open Anyway** ("仍要打开"), or
-3. Terminal: `xattr -dr com.apple.quarantine "/Applications/DeepSeek Harness.app"`
+> **"Apple cannot verify 'DeepSeek Harness' is free of malware that may harm your Mac or leak your privacy."**
 
-For wide distribution without warnings, sign with an Apple Developer ID and notarize (see [Signing & distribution](#-signing--distribution)).
+**This is normal and safe** — it is the standard warning macOS shows for *any* app downloaded from the internet that has not been notarized by Apple. The app is built from the open source code in this repository; it contains no malware. You only need to allow it **once** — pick any of the three methods below:
+
+| Method | Difficulty | Best for |
+|---|---|---|
+| **1. Right-click → Open** | ⭐ Easiest | Most users |
+| **2. Allow in System Settings** | ⭐⭐ | When method 1 isn't available |
+| **3. Terminal command** | ⭐⭐⭐ | Advanced users / fleet deployment |
+
+#### Method 1: Right-click → Open (fastest)
+
+1. Open **Finder** → **Applications**
+2. **Right-click** (or Control-click) on **DeepSeek Harness**
+3. Choose **Open** from the context menu
+4. In the dialog that appears, click **Open** again
+5. Done — from now on, double-click to launch as usual
+
+#### Method 2: Allow in System Settings
+
+1. Open **System Settings** (Apple menu → System Settings…)
+2. Go to **Privacy & Security**
+3. Scroll down to the **Security** section
+4. Find the message *"DeepSeek Harness was blocked from use"* and click **Open Anyway** (if prompted, click the lock 🔒 and enter your password first)
+5. Click **Open** in the confirmation dialog
+
+#### Method 3: Remove the quarantine flag (Terminal)
+
+Open **Terminal** and run:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/DeepSeek Harness.app"
+```
+
+Then double-click the app normally.
+
+---
+
+**Why does this happen?** macOS marks every app downloaded from the internet as "quarantined" and, without an Apple notarization ticket, blocks its first launch. The warning is *not* a virus detection. You can verify the app is safe by building it yourself from source (`./build.sh`). For a warning-free experience for all users, sign with an Apple Developer ID and notarize — see [Signing & distribution](#-signing--distribution).
 
 ## 🚀 Usage
 
