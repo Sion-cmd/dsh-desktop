@@ -74,7 +74,13 @@
 
 ### Gatekeeper 说明
 
-发布包为 **ad-hoc 签名、未做 Apple 公证**（无 Apple Developer ID），首次打开可能提示"无法验证开发者"——右键应用 → 打开。如需大规模分发，请使用 Apple Developer ID 签名并公证（参见下文"从源码构建"）。
+发布包为 **ad-hoc 签名、未做 Apple 公证**（无 Apple Developer ID），首次打开时 macOS 可能提示 *"Apple 无法验证 DeepSeek Harness 是否包含恶意软件"*。这是所有未公证应用的正常提示，应用本身安全，只需手动放行一次：
+
+1. **右键**应用 → **打开** → 弹窗中再点「**打开**」（最快，只需一次）；或
+2. 「系统设置 → 隐私与安全性 → 仍要打开」；或
+3. 终端执行：`xattr -dr com.apple.quarantine "/Applications/DeepSeek Harness.app"`
+
+如需让所有用户免于警告，请使用 Apple Developer ID 签名并公证（参见下文"签名与分发"）。
 
 ## 🚀 使用
 

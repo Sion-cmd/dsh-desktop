@@ -80,7 +80,13 @@ Download the latest `DeepSeek-Harness-<version>.dmg` from [Releases](https://git
 
 ### Gatekeeper note
 
-Releases are **ad-hoc signed and not notarized** (no Apple Developer ID), so macOS may say *"can't verify the developer"* on first launch — right-click the app → **Open**. For wide distribution, sign with an Apple Developer ID and notarize (see [Building from source](#-building-from-source)).
+Releases are **ad-hoc signed and not notarized** (no Apple Developer ID), so macOS may say *"Apple cannot verify DeepSeek Harness is free of malware"* on first launch. This is expected for any unnotarized app — the app is safe, you just need to allow it once:
+
+1. **Right-click** the app in Finder → **Open** → click **Open** (fastest, only needed once), or
+2. **System Settings → Privacy & Security → Open Anyway** ("仍要打开"), or
+3. Terminal: `xattr -dr com.apple.quarantine "/Applications/DeepSeek Harness.app"`
+
+For wide distribution without warnings, sign with an Apple Developer ID and notarize (see [Signing & distribution](#-signing--distribution)).
 
 ## 🚀 Usage
 
