@@ -1,0 +1,41 @@
+name: Build DMG
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build DMG
+        run: ./build.sh
+        env:
+          # GitHub runners 没有本地 npx 缓存，build.sh 会自动走 npm install
+          DSH_NO_PRUNE: ""
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmg
+          path: |
+            *.dmg
+            *.dmg.sha256
+
+      - name: Publish Release (tag push only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.dmg
+            *.dmg.sha256
+          generate_release_notes: true

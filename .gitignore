@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Build artifacts
+build/
+
+# Release packages (upload to GitHub Releases instead)
+*.dmg
+*.dmg.sha256
